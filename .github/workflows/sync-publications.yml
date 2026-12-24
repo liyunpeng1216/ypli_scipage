@@ -1,0 +1,47 @@
+name: Sync publications
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 每周一 UTC 02:17（北京时间 10:17）运行一次
+    - cron: "17 2 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-publications
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync publication data
+        env:
+          # 在仓库 Settings → Secrets and variables → Actions 中添加 WOS_API_KEY（可选）
+          WOS_API_KEY: ${{ secrets.WOS_API_KEY }}
+        run: python tools/sync_publications.py
+
+      - name: Rebuild static pages
+        run: python tools/build_pages.py
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- data/publications.json ./*.html; then
+            echo "No publication changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/publications.json ./*.html
+          git commit -m "chore: sync publications"
+          git push

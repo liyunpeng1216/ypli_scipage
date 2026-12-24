@@ -1,0 +1,466 @@
+{
+  "generatedAt": "2026-12-24T01:03:52+00:00",
+  "sources": [
+    "orcid"
+  ],
+  "profileLinks": {
+    "orcid": "https://orcid.org/0000-0002-9663-5435",
+    "googleScholar": "",
+    "researchgate": "",
+    "webOfScience": ""
+  },
+  "publications": [
+    {
+      "id": "doi:10.1007/s10118-026-3625-6",
+      "title": "A Simple Method for Evaluating Periodic Structures Based on Atomic Force Microscopy Images",
+      "authors": "Yunpeng Li*, Wen-Ya Yuan, Bing-Hui Xu, Wei-Yu Li, Rui Xin, Shou-Ke Yan",
+      "venue": "Chinese Journal of Polymer Science",
+      "year": 2026,
+      "type": "journal-article",
+      "doi": "10.1007/s10118-026-3625-6",
+      "url": "http://dx.doi.org/10.1007/s10118-026-3625-6",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "title:advances in influencing factors of polymer epitaxial crystallization",
+      "title": "Advances in Influencing Factors of Polymer Epitaxial Crystallization",
+      "authors": "Yunpeng Li",
+      "venue": "POLYMER BULLETIN",
+      "year": 2026,
+      "type": "journal-article",
+      "doi": "",
+      "url": "https://www.gfztb.com/zh/article/doi/10.14028/j.cnki.1003-3726.2026.26.239/",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1002/adfm.202524391",
+      "title": "Balance of the Luminous Efficiency and Charge Transport by Incorporating AIE Unit for High‐Performance Organic Solar Cells with Low Non‐Radiative Energy Loss",
+      "authors": "Junjie Wang*, Tong Liu, Yetai Cheng, Cheng Sun, Xiaolin Jiang, Jinyang Zhao, Yunpeng Li, Shian Ying, Yuchao Liu, Huanxiang Jiang, Hao Feng Lu*, Yahui Liu*, Zhishan Bo, Xichang Bao*, Shouke Yan*",
+      "venue": "Advanced Functional Materials",
+      "year": 2026,
+      "type": "journal-article",
+      "doi": "10.1002/adfm.202524391",
+      "url": "https://doi.org/10.1002/adfm.202524391",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1016/j.polymer.2026.130131",
+      "title": "The preparation of γ-poly(vinylidene fluoride) film by solvent-atmosphere-induced melt crystallization",
+      "authors": "Binghui Xu, Yang Xiao, Yuqi Zhang, Ying Song, Yunpeng Li*, Jian Hu, Rui Xin*, Shaojuan Wang*, Hao Zhang, Shouke Yan",
+      "venue": "Polymer",
+      "year": 2026,
+      "type": "journal-article",
+      "doi": "10.1016/j.polymer.2026.130131",
+      "url": "https://doi.org/10.1016/j.polymer.2026.130131",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1016/j.polymer.2025.128207",
+      "title": "Development and puzzles of polymer epitaxy",
+      "authors": "Yunpeng Li, Shaojuan Wang, Rui Xin, Wenpeng Zhao, Huihui Li, Xiaoli Sun, Shouke Yan*",
+      "venue": "Polymer",
+      "year": 2025,
+      "type": "journal-article",
+      "doi": "10.1016/j.polymer.2025.128207",
+      "url": "https://doi.org/10.1016/j.polymer.2025.128207",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.5c02874",
+      "title": "Facile Fabrication of Highly Oriented Ultrathin Poly(vinylidene fluoride) Films with High Polar Phase Content",
+      "authors": "Yongjia Nie, Haipeng Song, Yunpeng Li, Shaojuan Wang*, Hao Zhang, Rui Xin, Wenpeng Zhao*, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2025,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.5c02874",
+      "url": "https://doi.org/10.1021/acs.macromol.5c02874",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.5c00180",
+      "title": "Impact of the Exposure Plane on the Homoepitaxy of Poly(L-lactic acid)",
+      "authors": "Yunpeng Li, Meilin Ma, Binghui Xu, Rui Xin*, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2025,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.5c00180",
+      "url": "https://doi.org/10.1021/acs.macromol.5c00180",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1007/s10118-025-3358-y",
+      "title": "Influence of β-Phase Content on the Stretching-induced α-β Phase Transition of Highly Oriented Poly(vinylidene fluoride) Ultrathin Films",
+      "authors": "Haipeng Li, Jia-Meng Liang, Rui-Hao Zheng, Hanqi Zhu, Wenpeng Zhao, Yunpeng Li, Shaojuan Wang*, Hao Zhang*, Shouke Yan",
+      "venue": "Chinese Journal of Polymer Science",
+      "year": 2025,
+      "type": "journal-article",
+      "doi": "10.1007/s10118-025-3358-y",
+      "url": "http://dx.doi.org/10.1007/s10118-025-3358-y",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1016/j.polymer.2025.128389",
+      "title": "Reassessment of the epitaxial mechanism of Poly(l-lactic acid) on polyethylene substrate",
+      "authors": "Yunpeng Li, Meilin Ma, Binghui Xu, Lin An, Rui Xin*, Shouke Yan*",
+      "venue": "Polymer",
+      "year": 2025,
+      "type": "journal-article",
+      "doi": "10.1016/j.polymer.2025.128389",
+      "url": "https://doi.org/10.1016/j.polymer.2025.128389",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.5c00823",
+      "title": "The Origin of Solvent-Accelerated II–I Phase Transition of Isotactic Poly(1-butene)",
+      "authors": "Meilin Ma, Yunpeng Li, Binghui Xu, Hao Zhang, Jian She Hu, Wenpeng Zhao, Shaojuan Wang, Rui Xin*, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2025,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.5c00823",
+      "url": "https://doi.org/10.1021/acs.macromol.5c00823",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1016/j.porgcoat.2024.108375",
+      "title": "Effect of interfacial interaction on polymorphic selection during epitaxy revealed by crystallization of isotactic poly(1-butene) on its highly oriented form I substrate",
+      "authors": "Yunpeng Li, Haoran Shen, Meilin Ma, Shaojuan Wang, Jian She Hu, Hao Zhang, Rui Xin*, Shouke Yan*",
+      "venue": "Progress in Organic Coatings",
+      "year": 2024,
+      "type": "journal-article",
+      "doi": "10.1016/j.porgcoat.2024.108375",
+      "url": "https://publons.com/wos-op/publon/66727065/",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1007/s10118-023-3035-y",
+      "title": "Impact of Annealing on the Melt Recrystallization of a-PDLA/ a -PLLA Double-layered Films",
+      "authors": "Yunpeng Li, Haoran Shen, Shaojuan Wang, Hao Zhang, Jian She Hu, Rui Xin*, Xiaoli Sun, Shouke Yan*",
+      "venue": "Chinese Journal of Polymer Science (English Edition)",
+      "year": 2024,
+      "type": "journal-article",
+      "doi": "10.1007/s10118-023-3035-y",
+      "url": "https://publons.com/wos-op/publon/63890493/",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1016/j.polymer.2024.127308",
+      "title": "Origin for the fast II-I phase transition of vacuum carbon-coated isotactic poly(1-butene) melt-drawn films after melt recrystallization",
+      "authors": "Haoran Shen, Yunpeng Li, Meilin Ma, Binghui Xu, Rui Xin*, Shouke Yan*",
+      "venue": "Polymer",
+      "year": 2024,
+      "type": "journal-article",
+      "doi": "10.1016/j.polymer.2024.127308",
+      "url": "https://publons.com/wos-op/publon/70150095/",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1002/marc.202400102",
+      "title": "The Shear-Accelerated II-I Phase Transition of Isotactic Poly(1-Butene)",
+      "authors": "Rui Jin, Rui Xin, Xinyan Zhang, Yunpeng Li, Huiyu Yang, Shouke Yan, Xiaoli Sun*",
+      "venue": "Macromolecular Rapid Communications",
+      "year": 2024,
+      "type": "journal-article",
+      "doi": "10.1002/marc.202400102",
+      "url": "https://publons.com/wos-op/publon/67950925/",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [
+        "tactile"
+      ],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1016/j.polymer.2023.126037",
+      "title": "Structure evolution of amorphous poly(D-lactic acid) on highly oriented poly(L-lactic acid) film during annealing",
+      "authors": "Yunpeng Li, Haoran Shen, Shaojuan Wang, Hao Zhang, Jian She Hu, Rui Xin*, Shouke Yan*",
+      "venue": "Polymer",
+      "year": 2023,
+      "type": "journal-article",
+      "doi": "10.1016/j.polymer.2023.126037",
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-85159553640&partnerID=MN8TOARS",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1016/j.polymer.2022.124944",
+      "title": "Effect of nanoparticle size on the mechanical properties of polymer nanocomposites",
+      "authors": "Hao Zhang, Hanqi Zhu, Chunning Xu, Yunpeng Li, Qiang Liu, Shaojuan Wang, Shouke Yan*",
+      "venue": "Polymer",
+      "year": 2022,
+      "type": "journal-article",
+      "doi": "10.1016/j.polymer.2022.124944",
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-85130389950&partnerID=MN8TOARS",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.2c00958",
+      "title": "Structure Evolution of Oriented Poly(l -lactic acid) Ultrathin Films during Deformation",
+      "authors": "Yunpeng Li, Shaojuan Wang, Hao Zhang, Jian She Hu, Qiang Liu, Rui Xin*, Chunfeng Song*, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2022,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.2c00958",
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-85136123274&partnerID=MN8TOARS",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.2c00836",
+      "title": "The II to i Phase Transition of Isotactic Poly(1-butene) Single Crystals at an Early Stage",
+      "authors": "Rui Xin, Yunpeng Li, Haoran Shen, Jian She Hu, Shaojuan Wang, Hao Zhang, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2022,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.2c00836",
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-85134835107&partnerID=MN8TOARS",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acsapm.1c01342",
+      "title": "Influence of Initial Crystallization Temperature of Form II on the Nucleation and Growth of Form i IPBu Crystals during II-I Phase Transition",
+      "authors": "Rui Xin, Yunpeng Li, Zhi‐Xin Guo, Jian She Hu, Shaojuan Wang, Hao Zhang, Meiling Xue*, Xiaoli Sun*, Shouke Yan*",
+      "venue": "ACS Applied Polymer Materials",
+      "year": 2021,
+      "type": "journal-article",
+      "doi": "10.1021/acsapm.1c01342",
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-85119417718&partnerID=MN8TOARS",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.1c01678",
+      "title": "Structure and Mechanical Property of Melt-Drawn Oriented PLA Ultrathin Films",
+      "authors": "Yunpeng Li, Rui Xin, Shaojuan Wang*, Zhi‐Xin Guo, Xiaoli Sun, Zhongjie Ren, Huihui Li, Li Li, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2021,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.1c01678",
+      "url": "http://dx.doi.org/10.1021/acs.macromol.1c01678",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.9b02598",
+      "title": "Evidence for the Soft and Hard Epitaxies of Poly(l -lactic acid) on an Oriented Polyethylene Substrate and Their Dependence on the Crystallization Temperature",
+      "authors": "Li Li, Jian She Hu, Yunpeng Li, Qigu Huang*, Xiaoli Sun, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2020,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.9b02598",
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-85080959128&partnerID=MN8TOARS",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.0c00414",
+      "title": "Real-Space in Situ Study of the II−I Phase Transition of Isotactic Poly(1-butene)",
+      "authors": "Rui Xin, Shaojuan Wang, Zhi‐Xin Guo, Yunpeng Li, Jian She Hu, Xiaoli Sun*, Meiling Xue, Jie Zhang, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2020,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.0c00414",
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-85084043047&partnerID=MN8TOARS",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.9b02023",
+      "title": "Direct High-Temperature Form i Crystallization of Isotactic Poly(1-butene) Assisted by Oriented Isotactic Polypropylene",
+      "authors": "Zhi‐Xin Guo, Rui Xin, Jian She Hu, Yunpeng Li, Xiaoli Sun*, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2019,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.9b02023",
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-85076540329&partnerID=MN8TOARS",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.9b00627",
+      "title": "Epitaxial Recrystallization of IPBu in Form II on an Oriented IPS Film Initially Induced by Oriented Form I IPBu",
+      "authors": "Yunpeng Li, Zhi‐Xin Guo, Meiling Xue, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2019,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.9b00627",
+      "url": "http://dx.doi.org/10.1021/acs.macromol.9b00627",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "doi:10.1021/acs.macromol.9b01574",
+      "title": "Morphological Evidence for the Two-Step II-I Phase Transition of Isotactic Polybutene-1",
+      "authors": "Rui Xin, Zhi‐Xin Guo, Yunpeng Li, Xiaoli Sun, Meiling Xue, Jie Zhang*, Shouke Yan*",
+      "venue": "Macromolecules",
+      "year": 2019,
+      "type": "journal-article",
+      "doi": "10.1021/acs.macromol.9b01574",
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-85072840547&partnerID=MN8TOARS",
+      "pdf": "",
+      "image": "",
+      "imageAlt": "",
+      "topics": [],
+      "source": [
+        "orcid"
+      ],
+      "placeholder": false
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>内容编辑｜李云鹏</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/tools/admin.css">
+</head>
+<body>
+  <div class="admin-app">
+    <aside class="admin-side">
+      <div class="admin-brand">
+        <img src="/assets/seal.svg" alt="">
+        <div>
+          <strong>内容编辑</strong>
+          <span>改一处，5 个页面同步更新</span>
+        </div>
+      </div>
+      <nav class="admin-tabs" id="tabs" aria-label="编辑栏目"></nav>
+      <div class="admin-side-foot">
+        <a href="/" target="_blank" rel="noopener">打开首页 ↗</a>
+        <a href="/publications.html" target="_blank" rel="noopener">成果及论文 ↗</a>
+        <a href="/admissions.html" target="_blank" rel="noopener">招生信息 ↗</a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-top">
+        <div class="admin-title-wrap">
+          <h1 id="page-title">站点设置</h1>
+          <p id="page-desc">编辑内容后保存，系统会自动重新生成全部静态页面。</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn--ghost" type="button" id="sync-btn">同步论文</button>
+          <button class="btn btn--ghost" type="button" id="reload-btn">重新载入</button>
+          <button class="btn btn--primary" type="button" id="save-btn">保存并生成页面</button>
+        </div>
+      </header>
+
+      <div id="status" class="admin-status" role="status" aria-live="polite"></div>
+      <p class="admin-help">文本中可以使用 <code>{{year}}</code>、<code>{{email}}</code>、<code>{{admissionsLink}}</code>、<code>{{publicationsLink}}</code>、<code>{{orcidLink}}</code>、<code>{{scholarLink}}</code> 等占位符；保存时会自动替换。</p>
+
+      <main id="editor" class="admin-editor" aria-live="polite"></main>
+      <pre id="log" class="admin-log" hidden></pre>
+    </div>
+  </div>
+
+  <script src="/tools/admin.js"></script>
+</body>
+</html>

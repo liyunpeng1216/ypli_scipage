@@ -1,0 +1,80 @@
+{
+  "profile": {
+    "orcid": "0000-0002-9663-5435"
+  },
+  "wos": {
+    "apiKeyEnv": "WOS_API_KEY",
+    "query": "",
+    "researcherId": "",
+    "database": "WOS",
+    "maxResults": 100
+  },
+  "researchGate": {
+    "importFiles": [
+      "data/imports/researchgate.bib",
+      "data/imports/researchgate.ris",
+      "data/imports/researchgate.json",
+      "data/imports/researchgate-dois.txt"
+    ]
+  },
+  "openAlex": {
+    "enabled": true,
+    "mailto": "",
+    "maxPages": 3
+  },
+  "display": {
+    "maxPublications": 0
+  },
+  "includeTypes": [
+    "journal-article",
+    "review",
+    "conference-paper",
+    "preprint",
+    "book-chapter"
+  ],
+  "topicRules": {
+    "tactile": [
+      "tactile",
+      "touch",
+      "e-skin",
+      "electronic skin",
+      "pressure sensor",
+      "haptic",
+      "robot hand",
+      "dexter",
+      "shear",
+      "strain sensor"
+    ],
+    "self-heal": [
+      "self-heal",
+      "self heal",
+      "ionogel",
+      "hydrogel",
+      "dynamic bond",
+      "degrad",
+      "transient",
+      "recycl",
+      "healable"
+    ],
+    "wearable": [
+      "wearable",
+      "epidermal",
+      "skin-interfaced",
+      "biopotential",
+      "health",
+      "physiological",
+      "monitor",
+      "ecg",
+      "emg",
+      "sweat"
+    ],
+    "soft": [
+      "soft robot",
+      "soft actuator",
+      "proprioception",
+      "soft robotic",
+      "liquid metal",
+      "stretchable"
+    ]
+  }
+}

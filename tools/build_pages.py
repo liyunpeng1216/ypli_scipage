@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import sys
@@ -19,6 +20,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_PATH = ROOT / "data" / "site-content.json"
 PUBLICATIONS_PATH = ROOT / "data" / "publications.json"
+
+_ASSET_VERSION_CACHE = {}
+
+
+def asset_version(rel_path):
+    """根据文件内容生成短版本号，拼到 CSS/JS 链接后避免浏览器缓存旧文件。"""
+    if rel_path not in _ASSET_VERSION_CACHE:
+        try:
+            data = (ROOT / rel_path).read_bytes()
+            _ASSET_VERSION_CACHE[rel_path] = hashlib.sha256(data).hexdigest()[:8]
+        except OSError:
+            _ASSET_VERSION_CACHE[rel_path] = ""
+    return _ASSET_VERSION_CACHE[rel_path]
+
+
+def versioned(rel_path):
+    version = asset_version(rel_path)
+    return rel_path + ("?v=" + version if version else "")
 
 NAV = [
     ("index.html", "首页", "home"),
@@ -186,7 +205,7 @@ def footer():
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="script.js"></script>
+<script src="{versioned('script.js')}"></script>
 """
 
 
@@ -214,7 +233,11 @@ def layout(key, title, content, home=False):
     else:
         meta_title = f"{PAGE_LABELS.get(key, '')}｜{SITE.get('name', '')}"
 
-    extra_head = '\n  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">' if key == "contact" else ""
+    styles_href = versioned("styles.css")
+    extra_head = (
+        f'\n  <link rel="stylesheet" href="{versioned("assets/vendor/leaflet/leaflet.css")}">'
+        if key == "contact" else ""
+    )
 
     origin = site_origin()
     if origin:
@@ -241,7 +264,7 @@ def layout(key, title, content, home=False):
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:image" content="{esc(og_image)}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">{extra_head}
+  <link rel="stylesheet" href="{styles_href}">{extra_head}
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -730,7 +753,7 @@ def page_contact():
             f'data-zoom="{esc_attr(map_zoom)}" data-title="{esc_attr(contact.get("mapTitle") or "位置")}"></div>'
             '</div>'
         )
-        leaflet_script = '\n<script src="assets/vendor/leaflet/leaflet.js"></script>'
+        leaflet_script = f'\n<script src="{versioned("assets/vendor/leaflet/leaflet.js")}"></script>'
     else:
         media_html = (
             '<div class="contact-map__placeholder">'

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfbf7"/>
+      <stop offset="1" stop-color="#f3e9dc"/>
+    </linearGradient>
+    <linearGradient id="lam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9a0b10"/>
+      <stop offset="1" stop-color="#6b070b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <g>
+    <rect x="70" y="88" width="330" height="30" rx="15" fill="url(#lam)"/>
+    <rect x="70" y="166" width="330" height="30" rx="15" fill="url(#lam)" opacity=".9"/>
+    <rect x="70" y="244" width="330" height="30" rx="15" fill="url(#lam)" opacity=".8"/>
+    <rect x="70" y="322" width="330" height="30" rx="15" fill="url(#lam)" opacity=".7"/>
+    <g fill="none" stroke="#d9a35f" stroke-width="3" stroke-linecap="round">
+      <path d="M110 118 C 130 132, 145 150, 120 166"/>
+      <path d="M200 118 C 185 136, 195 150, 215 166"/>
+      <path d="M280 118 C 300 134, 290 152, 270 166"/>
+      <path d="M350 118 C 335 138, 345 152, 365 166"/>
+      <path d="M120 196 C 140 212, 130 228, 110 244"/>
+      <path d="M210 196 C 195 214, 205 230, 225 244"/>
+      <path d="M290 196 C 310 212, 300 230, 280 244"/>
+      <path d="M360 196 C 345 216, 355 230, 375 244"/>
+      <path d="M115 274 C 135 290, 125 308, 105 322"/>
+      <path d="M205 274 C 190 292, 200 308, 220 322"/>
+      <path d="M285 274 C 305 290, 295 308, 275 322"/>
+      <path d="M355 274 C 340 294, 350 306, 370 322"/>
+    </g>
+  </g>
+  <g transform="translate(450,70)">
+    <circle cx="155" cy="190" r="150" fill="#fffaf3" stroke="#e2c9c4" stroke-width="2"/>
+    <path d="M35 250 L58 170 L83 250 L108 170 L133 250 L158 170 L183 250 L208 170 L233 250 L258 170 L278 232" fill="none" stroke="#6b0a0e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#d9a35f">
+      <circle cx="58" cy="170" r="6"/>
+      <circle cx="108" cy="170" r="6"/>
+      <circle cx="158" cy="170" r="6"/>
+      <circle cx="208" cy="170" r="6"/>
+      <circle cx="258" cy="170" r="6"/>
+    </g>
+    <path d="M55 320 L260 320" stroke="#dbb0ac" stroke-width="2" stroke-dasharray="6 8"/>
+    <path d="M300 118 L300 205" stroke="#9a0b10" stroke-width="3"/>
+    <path d="M290 140 L300 116 L310 140" fill="none" stroke="#9a0b10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="70" y="452" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="700" fill="#6b0a0e">多尺度结构：晶区 · 非晶区 · 取向链</text>
+  <text x="70" y="490" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#8c7a6a">聚烯烃的结晶、取向与形态调控</text>
+</svg>

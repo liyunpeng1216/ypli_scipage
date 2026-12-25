@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="fiber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a0507"/>
+      <stop offset=".5" stop-color="#ffe2ad"/>
+      <stop offset="1" stop-color="#2a0507"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="#2a0507"/>
+  <g transform="translate(400 300) rotate(-22)">
+    <g fill="url(#fiber)" opacity=".9">
+      <rect x="-420" y="-220" width="840" height="14"/>
+      <rect x="-420" y="-180" width="840" height="10"/>
+      <rect x="-420" y="-140" width="840" height="16"/>
+      <rect x="-420" y="-96" width="840" height="10"/>
+      <rect x="-420" y="-56" width="840" height="14"/>
+      <rect x="-420" y="-14" width="840" height="10"/>
+      <rect x="-420" y="28" width="840" height="16"/>
+      <rect x="-420" y="70" width="840" height="10"/>
+      <rect x="-420" y="112" width="840" height="14"/>
+      <rect x="-420" y="154" width="840" height="10"/>
+      <rect x="-420" y="196" width="840" height="14"/>
+    </g>
+  </g>
+  <rect x="24" y="552" width="120" height="7" fill="#f7d9a3"/>
+  <text x="156" y="560" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" fill="#f7d9a3">20 μm</text>
+</svg>

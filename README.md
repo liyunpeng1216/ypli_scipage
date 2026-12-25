@@ -5,8 +5,8 @@
 - 域名：`https://macromolecules.net.cn`
 - 已生成 `CNAME`：`macromolecules.net.cn`
 - 论文数据：25 篇，来自 ORCID
-- 当前只保留：首页 / 研究方向 / 成果及论文 / 招生信息 / 联系我
-- 已去掉：团队简介、组员介绍、课题组新闻、组内活动、毕业生去向
+- 当前只保留：首页 / 研究方向 / 成果及论文 / 新闻动态 / 联系我（招生信息合并到首页底部）
+- 已去掉：团队简介、组员介绍、组内活动、毕业生去向
 
 > 姓名、邮箱、论文和域名已按当前信息填写；研究方向文字是依据论文主题拟写的，招生名额、办公地址等部分仍需本人核对后修改。
 
@@ -14,10 +14,10 @@
 
 | 页面 | 文件 | 内容 |
 | --- | --- | --- |
-| 首页 | `index.html` | Banner、个人简介、研究方向卡片、常用链接、招生入口 |
-| 研究方向 | `research.html` | 四个方向、研究路径、研究平台 |
+| 首页 | `index.html` | Banner、个人简介、研究方向卡片、招生信息 |
+| 研究方向 | `research.html` | 研究方向列表（数量不限，可配图） |
 | 成果及论文 | `publications.html` | 科研项目、科研基金、专利、获奖、其他成果、按年份分组的论文 |
-| 招生信息 | `admissions.html` | 招生名额、申请步骤、FAQ |
+| 新闻动态 | `news.html` | 新闻列表（日期 + 标题 + 可选链接） |
 | 联系我 | `contact.html` | 邮箱、地址、学术档案 |
 
 ## 统一内容编辑
@@ -34,7 +34,7 @@ Windows 下直接双击 `edit.cmd`，或在终端运行：
 python tools/dev_server.py --open-admin
 ```
 
-编辑页包含 6 个栏目：站点设置、首页、研究方向、成果及论文、招生信息、联系我。
+编辑页包含 6 个栏目：站点设置、首页、研究方向、成果及论文、新闻动态、联系我。
 
 - 页面顶部“保存并生成页面”会写入 `data/site-content.json`，并重新生成 5 个 HTML。
 - 站点名称、姓名、邮箱、招生年份、学术档案链接只需改一次，所有页面同步。
@@ -60,7 +60,7 @@ python tools/dev_server.py
 
 | 文件/目录 | 用途 |
 | --- | --- |
-| `index.html` / `research.html` / `publications.html` / `admissions.html` / `contact.html` | 5 个生成页面 |
+| `index.html` / `research.html` / `publications.html` / `news.html` / `contact.html` | 5 个生成页面 |
 | `data/site-content.json` | 全站文字内容 |
 | `tools/build_pages.py` | 根据内容文件生成 5 个页面 |
 | `tools/admin.html` / `admin.css` / `admin.js` | 本地统一内容编辑器 |
@@ -206,12 +206,12 @@ GitHub Pages 在国内不一定打不开，但速度和不稳定是常见情况�
 | 内容 | 修改位置 |
 | --- | --- |
 | 姓名、头衔、单位、邮箱 | `/admin` → 站点设置 |
-| 首页 Banner、个人简介、招生提示 | `/admin` → 首页 |
-| 研究方向文字 | `/admin` → 研究方向（目前按论文主题拟写，请核对） |
+| 首页 Banner、个人简介、招生信息 | `/admin` → 首页 |
+| 研究方向文字与配图 | `/admin` → 研究方向（数量不限，可增删；配图填 assets 下的路径） |
 | 科研项目、基金、专利、获奖 | `/admin` → 成果及论文（空列表不显示） |
-| 招生名额、步骤、FAQ | `/admin` → 招生信息 |
+| 新闻条目 | `/admin` → 新闻动态 |
 | 办公地址、办公室时间 | `/admin` → 联系我 |
-| 院徽 | `assets/seal.svg`（当前是占位圆章，建议换成学校官方院徽） |
+| 院徽 | `assets/seal.jpg` |
 | 论文配图 | `data/manual-publications.json` → `overrides` |
 | 分享封面 | `og-cover.png`（当前为首页截图） |
 

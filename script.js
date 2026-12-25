@@ -209,7 +209,6 @@
 
     var fragment = document.createDocumentFragment();
     var total = items.length;
-    var position = 0;
 
     groups.forEach(function (group) {
       var heading = document.createElement("h2");
@@ -217,10 +216,9 @@
       heading.textContent = group.year;
       fragment.appendChild(heading);
 
-      group.items.forEach(function (item) {
-        var number = total - position;
+      group.items.forEach(function (item, positionInYear) {
+        var number = positionInYear + 1;
         fragment.appendChild(createRow(item, number));
-        position += 1;
       });
     });
 
@@ -326,6 +324,106 @@
   /* ---------- 版权年份 ---------- */
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- 联系我们：高德瓦片地图 ---------- */
+  (function () {
+    var el = document.getElementById("contact-map");
+    if (!el || typeof window.L === "undefined") return;
+    var lat = Number(el.getAttribute("data-lat"));
+    var lng = Number(el.getAttribute("data-lng"));
+    if (!isFinite(lat) || !isFinite(lng) || !lat || !lng) return;
+    var zoom = Number(el.getAttribute("data-zoom")) || 16;
+
+    var map = window.L.map(el, { scrollWheelZoom: false });
+    map.setView([lat, lng], zoom);
+    window.L.tileLayer(
+      "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
+      {
+        subdomains: "1234",
+        minZoom: 3,
+        maxZoom: 18,
+        attribution: "地图数据 © 高德地图"
+      }
+    ).addTo(map);
+
+    var marker = window.L.circleMarker([lat, lng], {
+      radius: 8,
+      color: "#ffffff",
+      weight: 3,
+      fillColor: "#9a0b10",
+      fillOpacity: 1
+    }).addTo(map);
+    var title = document.createElement("strong");
+    title.textContent = el.getAttribute("data-title") || "位置";
+    marker.bindPopup(title).openPopup();
+  })();
+
+  /* ---------- 访客计数器 ----------
+     原始访问数存在 Abacus 计数服务里；
+     展示规则：总数 5000 以下时每次访问 +10，达到 5000 后每次访问 +1。 */
+  (function () {
+    var countEl = document.getElementById("visitor-count");
+    if (!countEl || typeof window.fetch !== "function") return;
+
+    // 只在正式域名上计数；本地预览只读取当前数字，不增加。
+    var isLive = /(^|\.)macromolecules\.net\.cn$/.test(window.location.hostname);
+    var action = isLive ? "hit" : "get";
+    var endpoint = "https://abacus.jasoncameron.dev/" + action + "/www.macromolecules.net.cn/visits";
+    var threshold = 5000;
+    var boost = 10;
+
+    function render(rawVisits) {
+      var shown = rawVisits * boost <= threshold
+        ? rawVisits * boost
+        : threshold + (rawVisits - threshold / boost);
+      countEl.textContent = String(shown);
+    }
+
+    window.fetch(endpoint, { cache: "no-store" })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        var value = data && Number(data.value);
+        if (Number.isFinite(value) && value > 0) render(value);
+      })
+      .catch(function () {
+        countEl.textContent = "—";
+      });
+  })();
+
+  /* ---------- 科研图集灯箱 ---------- */
+  (function () {
+    var box = document.getElementById("lightbox");
+    if (!box) return;
+    var img = document.getElementById("lightbox-img");
+    var captionEl = document.getElementById("lightbox-caption");
+
+    function close() {
+      box.hidden = true;
+      document.body.classList.remove("lightbox-open");
+      img.removeAttribute("src");
+    }
+
+    document.addEventListener("click", function (event) {
+      var link = event.target && event.target.closest ? event.target.closest(".gallery-link") : null;
+      if (link) {
+        event.preventDefault();
+        img.src = link.getAttribute("href") || "";
+        var caption = link.getAttribute("data-caption") || "";
+        captionEl.textContent = caption;
+        captionEl.hidden = !caption;
+        box.hidden = false;
+        document.body.classList.add("lightbox-open");
+        return;
+      }
+      if (event.target === box || (event.target && event.target.closest && event.target.closest(".lightbox-close"))) {
+        close();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !box.hidden) close();
+    });
+  })();
 
   loadData();
 })();

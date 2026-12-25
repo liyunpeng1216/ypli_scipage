@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#fdfaf5"/>
+  <g fill="none" stroke="#d8c6b2" stroke-width="1">
+    <path d="M90 70 V510 H730"/>
+    <path d="M90 160 H730 M90 250 H730 M90 340 H730 M90 430 H730"/>
+    <path d="M218 70 V510 M346 70 V510 M474 70 V510 M602 70 V510"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 480 C 170 470, 210 420, 270 400 S 360 360, 420 330 S 520 250, 590 220 S 670 150, 716 120" stroke="#9a0b10" stroke-width="5"/>
+    <path d="M100 495 C 180 490, 240 470, 310 450 S 420 410, 500 380 S 620 320, 716 280" stroke="#d9a35f" stroke-width="4" stroke-dasharray="10 8"/>
+    <path d="M100 430 C 170 440, 230 380, 300 370 S 400 400, 470 330 S 560 300, 620 260 S 690 250, 716 230" stroke="#6b0a0e" stroke-width="2.5" opacity=".55"/>
+  </g>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#6b5a4a" font-size="18">
+    <text x="420" y="570" text-anchor="middle">Time / Temperature / Strain</text>
+    <text x="36" y="290" transform="rotate(-90 36 290)" text-anchor="middle">Intensity / Stress</text>
+  </g>
+</svg>

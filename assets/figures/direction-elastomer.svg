@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfbf7"/>
+      <stop offset="1" stop-color="#f3e9dc"/>
+    </linearGradient>
+    <radialGradient id="domain" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b3261e"/>
+      <stop offset="1" stop-color="#8a0d12"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg5)"/>
+  <g opacity=".8">
+    <circle cx="240" cy="180" r="58" fill="url(#domain)" opacity=".18"/>
+    <circle cx="530" cy="300" r="72" fill="url(#domain)" opacity=".16"/>
+    <circle cx="380" cy="120" r="34" fill="#d9a35f" opacity=".22"/>
+  </g>
+  <g fill="none" stroke="#6b0a0e" stroke-width="4" stroke-linecap="round">
+    <path d="M60 150 C 150 80, 220 220, 320 150 S 460 80, 560 160 S 700 220, 760 140"/>
+    <path d="M60 250 C 160 190, 230 330, 330 250 S 470 190, 570 270 S 700 320, 760 250"/>
+    <path d="M60 350 C 150 290, 230 420, 330 350 S 470 290, 570 370 S 700 420, 760 350"/>
+  </g>
+  <g fill="none" stroke="#d9a35f" stroke-width="3" stroke-linecap="round">
+    <path d="M180 112 C 200 180, 180 250, 205 320"/>
+    <path d="M420 130 C 400 200, 440 270, 420 338"/>
+    <path d="M640 168 C 620 230, 660 300, 640 372"/>
+  </g>
+  <g fill="#9a0b10">
+    <circle cx="180" cy="150" r="9"/>
+    <circle cx="320" cy="208" r="9"/>
+    <circle cx="420" cy="140" r="9"/>
+    <circle cx="560" cy="196" r="9"/>
+    <circle cx="640" cy="182" r="9"/>
+    <circle cx="205" cy="250" r="9"/>
+    <circle cx="440" cy="262" r="9"/>
+    <circle cx="660" cy="290" r="9"/>
+    <circle cx="330" cy="352" r="9"/>
+    <circle cx="570" cy="322" r="9"/>
+  </g>
+  <g stroke="#6b0a0e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 440 L170 440"/>
+    <path d="M152 426 L174 440 L152 454"/>
+    <path d="M730 440 L630 440"/>
+    <path d="M648 426 L626 440 L648 454"/>
+  </g>
+  <text x="70" y="490" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="700" fill="#6b0a0e">智能弹性体：网络 · 相分离 · 界面调控</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfbf7"/>
+      <stop offset="1" stop-color="#f3e9dc"/>
+    </linearGradient>
+    <linearGradient id="elec" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9a35f"/>
+      <stop offset="1" stop-color="#b9823f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg2)"/>
+  <rect x="120" y="92" width="560" height="18" rx="9" fill="url(#elec)"/>
+  <rect x="120" y="366" width="560" height="18" rx="9" fill="url(#elec)"/>
+  <g fill="none" stroke="#6b0a0e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 330 L190 160 L230 330 L270 160 L310 330 L350 160 L390 330 L430 160 L470 330 L510 160 L550 330 L590 160 L630 330 L660 210"/>
+  </g>
+  <g fill="#9a0b10">
+    <circle cx="270" cy="160" r="7"/>
+    <circle cx="350" cy="160" r="7"/>
+    <circle cx="430" cy="160" r="7"/>
+    <circle cx="510" cy="160" r="7"/>
+    <circle cx="590" cy="160" r="7"/>
+  </g>
+  <g fill="#d9a35f">
+    <path d="M268 230 l-14 34 h18 l-12 34 l36 -44 h-18 l14 -24 z"/>
+    <path d="M428 230 l-14 34 h18 l-12 34 l36 -44 h-18 l14 -24 z" transform="rotate(180 437 264)"/>
+    <path d="M588 230 l-14 34 h18 l-12 34 l36 -44 h-18 l14 -24 z"/>
+  </g>
+  <g stroke="#9a0b10" stroke-width="3" fill="none">
+    <path d="M400 118 L400 156"/>
+    <path d="M390 136 L400 114 L410 136"/>
+    <path d="M400 390 L400 352"/>
+    <path d="M390 372 L400 394 L410 372"/>
+  </g>
+  <text x="400" y="70" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#8c7a6a">电场极化 · 偶极取向</text>
+  <text x="70" y="452" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="700" fill="#6b0a0e">生物基压电聚合物：晶相与偶极排列</text>
+  <text x="70" y="490" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#8c7a6a">凝聚态结构调控与构效关系</text>
+</svg>

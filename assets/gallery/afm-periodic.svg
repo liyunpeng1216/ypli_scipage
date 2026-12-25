@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="spot" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe7b8"/>
+      <stop offset="1" stop-color="#d9a35f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lattice" width="72" height="72" patternUnits="userSpaceOnUse">
+      <circle cx="36" cy="36" r="22" fill="url(#spot)"/>
+      <circle cx="36" cy="36" r="5" fill="#7e090d"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#241012"/>
+  <rect x="60" y="40" width="680" height="510" fill="url(#lattice)" opacity=".95"/>
+  <rect x="24" y="552" width="120" height="7" fill="#f7d9a3"/>
+  <text x="156" y="560" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" fill="#f7d9a3">50 nm</text>
+</svg>

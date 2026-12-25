@@ -24,18 +24,20 @@ NAV = [
     ("index.html", "首页", "home"),
     ("research.html", "研究方向", "research"),
     ("publications.html", "成果及论文", "publications"),
-    ("admissions.html", "招生信息", "admissions"),
-    ("contact.html", "联系我", "contact"),
+    ("gallery.html", "科研数据及成果展示", "gallery"),
+    ("news.html", "新闻动态", "news"),
+    ("contact.html", "联系我们", "contact"),
 ]
 
 PAGE_LABELS = {key: label for _, label, key in NAV}
 
 DESCRIPTIONS = {
-    "home": "{site}，青岛科技大学高分子科学与工程学院教授、博士生导师。研究方向包括高分子结晶、外延生长、多晶型转变与取向薄膜。{year} 级硕士、博士招生中。",
-    "research": "{site}的研究方向：高分子外延结晶与取向结构、多晶型转变与相变调控、取向超薄膜制备与性能、高分子纳米复合材料。",
+    "home": "{site}，青岛科技大学高分子科学与工程学院副教授、硕士生导师。研究方向包括高分子结晶、外延生长、多晶型转变与取向薄膜。{year} 级硕士、博士招生中。",
+    "research": "{site}的研究方向：聚烯烃多尺度结构调控、生物基压电聚合物的凝聚态结构调控、取向超薄膜制备与性能、人工智能辅助的高分子结晶分析与表征技术。",
     "publications": "{site}的科研项目、科研基金、专利、获奖与论文清单；论文按年份分组，支持从 ORCID / Web of Science 自动同步。",
-    "admissions": "{year} 级硕士、博士与本科科研训练招生信息，包括名额、申请方式与常见问题。",
-    "contact": "{site}的联系方式、办公地址与学术档案链接。",
+    "gallery": "{site}的科研数据及成果展示：实验过程中的显微形貌、结构表征与性能数据图片。",
+    "news": "{site}的新闻动态：论文发表、学术活动与个人近况。",
+    "contact": "{site}的联系方式、联系地址与本科生培养计划申请流程。",
 }
 
 DIRECTION_ICONS = [
@@ -84,7 +86,7 @@ def link_tokens():
         return f'<a class="text-link" href="{esc(href)}" target="_blank" rel="noopener">{label}</a>'
 
     return {
-        "{{admissionsLink}}": '<a class="text-link" href="admissions.html">招生信息</a>',
+        "{{admissionsLink}}": '<a class="text-link" href="index.html#admissions">招生信息</a>',
         "{{publicationsLink}}": '<a class="text-link" href="publications.html">成果及论文</a>',
         "{{orcidLink}}": profile("orcid", "ORCID", "https://orcid.org/"),
         "{{scholarLink}}": profile("googleScholar", "Google Scholar", "https://scholar.google.com/"),
@@ -150,7 +152,6 @@ def header(active):
     </a>
     <div class="header-utility">
       <span class="utility-note">{year} 级{label}</span>
-      <a class="utility-link" href="admissions.html">查看招生信息</a>
     </div>
   </div>
 </header>
@@ -171,15 +172,16 @@ def footer():
   <div class="container">
     <div class="footer-links">
       <span>友情链接：</span>
-      <a href="{profile_href('googleScholar', 'https://scholar.google.com/')}" target="_blank" rel="noopener">Google Scholar</a>
-      <a href="{profile_href('orcid', 'https://orcid.org/')}" target="_blank" rel="noopener">ORCID</a>
-      <a href="{profile_href('researchgate', 'https://www.researchgate.net/')}" target="_blank" rel="noopener">ResearchGate</a>
-      <a href="{profile_href('webOfScience', 'https://www.webofscience.com/wos/author/record/')}" target="_blank" rel="noopener">Web of Science</a>
+      <a href="https://gfz.qust.edu.cn/" target="_blank" rel="noopener">青岛科技大学高分子科学与工程学院</a>
+      <a href="https://www.qust.edu.cn/" target="_blank" rel="noopener">青岛科技大学</a>
       <a href="https://www.nsfc.gov.cn/" target="_blank" rel="noopener">国家自然科学基金委员会</a>
+      <a href="{profile_href('researchgate', 'https://www.researchgate.net/')}" target="_blank" rel="noopener">ResearchGate</a>
+      <a href="https://www.ccopyright.com.cn/" target="_blank" rel="noopener">中国版权保护中心</a>
     </div>
-    <div class="footer-bottom">
-      <span>© <span data-year>{SITE.get('copyrightYear', '2026')}</span> {name} · {tagline}</span>
-      <span>招生咨询：<a href="mailto:{email}">{email}</a></span>
+  </div>
+  <div class="visitor-bar">
+    <div class="container">
+      <span>您是第 <strong id="visitor-count">—</strong> 位访客</span>
     </div>
   </div>
 </footer>
@@ -212,6 +214,8 @@ def layout(key, title, content, home=False):
     else:
         meta_title = f"{PAGE_LABELS.get(key, '')}｜{SITE.get('name', '')}"
 
+    extra_head = '\n  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">' if key == "contact" else ""
+
     origin = site_origin()
     if origin:
         page_path = "/" if key == "home" else "/" + FILES.get(key, "index.html")
@@ -237,7 +241,7 @@ def layout(key, title, content, home=False):
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:image" content="{esc(og_image)}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css">{extra_head}
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -263,7 +267,7 @@ BANNER = """
       <p class="banner-lead">{lead}</p>
       <div class="banner-actions">
         <a class="btn btn--light" href="research.html">了解研究方向</a>
-        <a class="btn btn--ghost" href="admissions.html">{year} 级招生信息</a>
+        <a class="btn btn--ghost" href="#admissions">{year} 级招生信息</a>
       </div>
     </div>
     <div class="banner-art" aria-hidden="true">
@@ -317,15 +321,13 @@ def page_home():
         <ul class="card-tags">{tag_items}</ul>
       </article>""")
 
-    links = [
-        (profile_href("googleScholar", "https://scholar.google.com/"), "Google Scholar · 论文列表"),
-        (profile_href("orcid", "https://orcid.org/"), "ORCID · 学术档案"),
-        (profile_href("researchgate", "https://www.researchgate.net/"), "ResearchGate"),
-        (profile_href("webOfScience", "https://www.webofscience.com/wos/author/record/"), "Web of Science"),
-        ("https://www.nsfc.gov.cn/", "国家自然科学基金委员会"),
-        ("https://www.edu.cn/", "中国教育和科研计算机网"),
-    ]
-    links_html = "".join(f'<a href="{href}" target="_blank" rel="noopener">{label}</a>' for href, label in links)
+    admissions = CONTENT.get("admissions") or {}
+    year = esc(SITE.get("admissionYear", ""))
+    admission_label = text(SITE.get("admissionLabel", ""))
+    admission_badge = text(SITE.get("admissionBadge", ""))
+    admission_banner_text = text(admissions.get("bannerText", ""))
+    admission_lead = text(admissions.get("lead", ""))
+    admission_badge_html = f'<span class="admission-badge">{admission_badge}</span>' if admission_badge else ""
 
     return banner + f"""
 <section class="home-section" aria-labelledby="intro-title">
@@ -339,12 +341,7 @@ def page_home():
       </div>
       <div>
         <p class="pi-bio">{text(home.get('bio',''))}</p>
-        <div class="pi-links">
-          <a href="mailto:{esc(SITE.get('email',''))}">发送邮件</a>
-          <a href="{profile_href('googleScholar', 'https://scholar.google.com/')}" target="_blank" rel="noopener">Google Scholar</a>
-          <a href="{profile_href('orcid', 'https://orcid.org/')}" target="_blank" rel="noopener">ORCID</a>
-          <a href="{profile_href('researchgate', 'https://www.researchgate.net/')}" target="_blank" rel="noopener">ResearchGate</a>
-        </div>
+        <p class="pi-email">E-mail：<a href="mailto:{esc(SITE.get('email',''))}">{esc(SITE.get('email',''))}</a></p>
       </div>
     </div>
   </div>
@@ -362,24 +359,17 @@ def page_home():
   </div>
 </section>
 
-<section class="home-section" aria-labelledby="links-title">
+<section class="home-section" id="admissions" aria-labelledby="admissions-home-title">
   <div class="container">
-    <div class="section-heading-row">
-      <h2 class="section-heading" id="links-title">常用链接</h2>
-    </div>
-    <div class="links-list">{links_html}</div>
-  </div>
-</section>
-
-<section class="home-section">
-  <div class="container">
-    <div class="admissions-strip">
+    <h2 class="section-heading" id="admissions-home-title">招生信息</h2>
+    <div class="admission-banner">
       <div>
-        <h3>{esc(SITE.get('admissionYear',''))} 级{text(SITE.get('admissionLabel',''))}</h3>
-        <p>{text(home.get('admissionsText',''))}</p>
+        <h2>{year} 级{admission_label}</h2>
+        <p>{admission_banner_text}</p>
       </div>
-      <a class="btn" href="admissions.html">查看招生信息</a>
+      {admission_badge_html}
     </div>
+    <p class="lead">{admission_lead}</p>
   </div>
 </section>
 """
@@ -398,31 +388,33 @@ def page_research():
     directions = []
     for index, item in enumerate(research.get("directions") or []):
         tags = "".join(f"<li>{text(tag)}</li>" for tag in split_tags(item.get("tags")))
+        image = str(item.get("image") or "").strip()
+        figure = ""
+        content_class = "direction-content"
+        if image:
+            content_class += " direction-content--with-image"
+            figure = (
+                '<figure class="direction-figure">'
+                f'<img src="{esc_attr(image)}" alt="{esc_attr(item.get("imageAlt") or item.get("title") or "")}" loading="lazy" decoding="async">'
+                '</figure>'
+            )
         directions.append(f"""<article class="direction-card">
   <div class="direction-index">{index + 1:02d}</div>
   <div>
     <div class="direction-head"><h2>{text(item.get('title',''))}</h2></div>
-    <p>{text(item.get('long',''))}</p>
-    <ul class="card-tags">{tags}</ul>
+    <div class="{content_class}">
+      <div class="direction-text">
+        <p>{text(item.get('long',''))}</p>
+        <ul class="card-tags">{tags}</ul>
+      </div>
+      {figure}
+    </div>
   </div>
 </article>""")
-    flow = "".join(
-        f'<div class="flow-step"><span>{index + 1:02d}</span><h3>{text(item.get("title",""))}</h3><p>{text(item.get("desc",""))}</p></div>'
-        for index, item in enumerate(research.get("flow") or [])
-    )
-    platforms = "".join(
-        f'<div class="platform-card"><h3>{text(item.get("title",""))}</h3><p>{text(item.get("desc",""))}</p></div>'
-        for item in research.get("platforms") or []
-    )
     return f"""
 <h1 class="page-title">研究方向</h1>
 <p class="lead">{text(research.get('lead',''))}</p>
 {''.join(directions)}
-<h2 class="section-heading">研究路径</h2>
-<div class="flow-steps">{flow}</div>
-<h2 class="section-heading">研究平台</h2>
-<div class="platform-grid">{platforms}</div>
-<div class="notice">{text(research.get('notice',''))}</div>
 """
 
 
@@ -457,6 +449,11 @@ def static_publications():
     parts = []
     index = 0
     current_year = None
+    year_totals = {}
+    for item in items:
+        year = item.get("year") or "其他"
+        year_totals[year] = year_totals.get(year, 0) + 1
+    year_seen = {}
     for item in items:
         year = item.get("year") or "其他"
         if year != current_year:
@@ -465,7 +462,9 @@ def static_publications():
             current_year = year
             parts.append('<div class="pub-year-block">')
             parts.append(f'<h2 class="pub-year-title">{esc_attr(year)}</h2>')
-        number = total - index
+        position_in_year = year_seen.get(year, 0)
+        number = position_in_year + 1
+        year_seen[year] = position_in_year + 1
         index += 1
 
         title_raw = str(item.get("title") or "").strip()
@@ -525,8 +524,6 @@ def achievement_section(title, items, kind):
         detail = ""
         if kind in ("project", "funding"):
             meta = [item.get("source"), item.get("number"), item.get("role"), item.get("period")]
-            if item.get("amount"):
-                detail = "经费：" + str(item.get("amount"))
         elif kind == "patent":
             meta = [item.get("number"), item.get("inventors"), item.get("status"), item.get("date")]
         elif kind == "award":
@@ -563,10 +560,10 @@ def page_publications():
     return f"""
 <h1 class="page-title">成果及论文</h1>
 {achievement_html}
-<div class="pub-meta-line">
-  <strong>{text(pubs.get('metaLabel',''))}</strong>
-  <span>共 <span data-pub-count>{total}</span> 篇<span data-pub-updated></span></span>
-</div>
+<h2 class="section-heading pub-list-heading">
+  <span>{text(pubs.get('metaLabel',''))}</span>
+  <span class="pub-count">共 <span data-pub-count>{total}</span> 篇<span data-pub-updated></span></span>
+</h2>
 <div class="pub-list" data-pub-list>
 {static_html}
 </div>
@@ -575,120 +572,202 @@ def page_publications():
 
 
 # ---------------------------------------------------------------------------
-# Admissions / Contact
+# Gallery
 # ---------------------------------------------------------------------------
 
-def page_admissions():
-    admissions = CONTENT.get("admissions") or {}
-    positions = "".join(
-        f'<article class="position-card"><div class="position-top"><h3>{text(item.get("title",""))}</h3>'
-        f'<span class="count">{text(item.get("count",""))}</span></div><p>{text(item.get("desc",""))}</p></article>'
-        for item in admissions.get("positions") or []
-    )
-    steps = "".join(
-        f'<div class="step"><span class="step-num">{index + 1:02d}</span><div><h3>{text(item.get("title",""))}</h3><p>{text(item.get("desc",""))}</p></div></div>'
-        for index, item in enumerate(admissions.get("steps") or [])
-    )
-    qualities = "".join(
-        f'<article class="value-card"><h3>{text(item.get("title",""))}</h3><p>{text(item.get("desc",""))}</p></article>'
-        for item in admissions.get("qualities") or []
-    )
-    faq = "".join(
-        f'<details><summary>{text(item.get("question",""))}</summary><p>{text(item.get("answer",""))}</p></details>'
-        for item in admissions.get("faq") or []
-    )
-    email = esc(SITE.get("email", ""))
-    year = SITE.get("admissionYear", "")
-    subject = text(admissions.get("emailSubject", ""))
+def parse_gallery_images(raw):
+    """支持 '路径 | 说明' 每行一张，也支持 [{src, caption}] 列表。"""
+    entries = []
+    if isinstance(raw, list):
+        for item in raw:
+            if isinstance(item, dict):
+                src = str(item.get("src") or item.get("image") or "").strip()
+                caption = str(item.get("caption") or item.get("alt") or "").strip()
+            else:
+                src, caption = str(item or "").strip(), ""
+            if src:
+                entries.append((src, caption))
+        return entries
+    for line in str(raw or "").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if "|" in line:
+            src, caption = line.split("|", 1)
+        else:
+            src, caption = line, ""
+        src = src.strip()
+        caption = caption.strip()
+        if src:
+            entries.append((src, caption))
+    return entries
+
+
+def page_gallery():
+    gallery = CONTENT.get("gallery") or {}
+    page_title = gallery.get("title") or "科研数据及成果展示"
+    groups_html = []
+    for group in gallery.get("groups") or []:
+        if not isinstance(group, dict):
+            continue
+        images = parse_gallery_images(group.get("images"))
+        if not images:
+            continue
+        cards = []
+        for src, caption in images:
+            alt = caption or group.get("title") or "实验图片"
+            caption_html = f"<figcaption>{text(caption)}</figcaption>" if caption else ""
+            cards.append(
+                '<figure class="gallery-item">'
+                f'<a class="gallery-link" href="{esc_attr(src)}" target="_blank" rel="noopener" data-caption="{esc_attr(caption)}">'
+                f'<img src="{esc_attr(src)}" alt="{esc_attr(alt)}" loading="lazy" decoding="async">'
+                '</a>'
+                f"{caption_html}"
+                "</figure>"
+            )
+        desc = str(group.get("desc") or "").strip()
+        desc_html = f'<p class="gallery-group-desc">{text(desc)}</p>' if desc else ""
+        groups_html.append(
+            '<section class="gallery-group">'
+            f'<h2 class="section-heading">{text(group.get("title", ""))}</h2>'
+            f"{desc_html}"
+            f'<div class="gallery-grid">{"".join(cards)}</div>'
+            "</section>"
+        )
+
+    body = "".join(groups_html) if groups_html else '<p class="pub-note">暂无图片，敬请期待。</p>'
     return f"""
-<h1 class="page-title">招生信息</h1>
-<div class="admission-banner">
-  <div>
-    <h2>{esc(year)} 级{text(SITE.get('admissionLabel',''))}</h2>
-    <p>{text(admissions.get('bannerText',''))}</p>
-  </div>
-  <span class="admission-badge">{text(SITE.get('admissionBadge',''))}</span>
+<h1 class="page-title">{text(page_title)}</h1>
+<p class="lead">{text(gallery.get('lead', ''))}</p>
+{body}
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lightbox-close" aria-label="关闭">×</button>
+  <figure class="lightbox-inner">
+    <img id="lightbox-img" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
 </div>
-<p class="lead">{text(admissions.get('lead',''))}</p>
-<h2 class="section-heading">招生名额</h2>
-<div class="positions-grid">{positions}</div>
-<h2 class="section-heading">申请方式</h2>
-<div class="apply-grid">
-  <div class="steps">{steps}</div>
-  <aside class="apply-card">
-    <h3>联系与申请</h3>
-    <p>{text(admissions.get('applyIntro',''))}</p>
-    <div class="email-box">
-      <span class="label">招生邮箱</span>
-      <div class="email-row">
-        <a href="mailto:{email}">{email}</a>
-        <button class="copy-btn" type="button" data-copy="{email}" aria-label="复制招生邮箱"><span>复制</span></button>
-      </div>
-      <p class="email-subject">邮件标题建议：<code>{subject}</code></p>
-    </div>
-    <a class="btn" href="mailto:{email}?subject={urllib_quote(f'{year} 研究生申请')}">写邮件给我</a>
-    <p class="footnote">{text(admissions.get('replyNote',''))}</p>
-  </aside>
-</div>
-<h2 class="section-heading">我看重什么</h2>
-<div class="values-grid">{qualities}</div>
-<h2 class="section-heading">你可能会问</h2>
-<div class="faq">{faq}</div>
 """
 
 
-def urllib_quote(value):
-    from urllib.parse import quote
-    return quote(str(value), safe="")
+# ---------------------------------------------------------------------------
+# News
+# ---------------------------------------------------------------------------
 
+def page_news():
+    news = CONTENT.get("news") or {}
+    entries = [item for item in (news.get("items") or []) if isinstance(item, dict) and item.get("title")]
+    entries.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
+
+    rows = []
+    for item in entries:
+        title_html = text(item.get("title", ""))
+        href = str(item.get("url") or "").strip()
+        if href:
+            target = ' target="_blank" rel="noopener"' if href.startswith(("http://", "https://")) else ""
+            title_html = f'<a href="{esc_attr(href)}"{target}>{title_html}</a>'
+        date = str(item.get("date") or "").strip()
+        date_html = f'<time class="news-date" datetime="{esc_attr(date)}">{esc(date)}</time>' if date else ""
+        rows.append(
+            f'<li class="news-row"><span class="news-title">{title_html}</span>{date_html}</li>'
+        )
+
+    if rows:
+        body = '<ul class="news-list">' + "".join(rows) + "</ul>"
+    else:
+        body = '<p class="pub-note">暂无动态。</p>'
+    return f"""
+<h1 class="page-title">{text(news.get('title', '新闻动态'))}</h1>
+{body}
+"""
+
+
+# ---------------------------------------------------------------------------
+# Contact
+# ---------------------------------------------------------------------------
 
 def page_contact():
     contact = CONTENT.get("contact") or {}
     email = esc(SITE.get("email", ""))
-    rows = "".join(
-        f'<div class="contact-row"><dt>{text(item.get("label",""))}</dt><dd>{text(item.get("value",""))}</dd></div>'
-        for item in contact.get("rows") or []
-    )
-    profile_links = [
-        (profile_href("googleScholar", "https://scholar.google.com/"), "Google Scholar · 论文引用与完整列表"),
-        (profile_href("orcid", "https://orcid.org/"), "ORCID · 研究员标识"),
-        (profile_href("researchgate", "https://www.researchgate.net/"), "ResearchGate · 学术社交网络"),
-        (profile_href("webOfScience", "https://www.webofscience.com/wos/author/record/"), "Web of Science · 作者档案"),
-    ]
-    links = "".join(f'<a href="{href}" target="_blank" rel="noopener">{label}</a>' for href, label in profile_links)
+    page_title = text(contact.get("title") or "联系我们")
+
+    step_items = []
+    for item in contact.get("steps") or []:
+        if not isinstance(item, dict):
+            continue
+        title_html = text(item.get("title", ""))
+        desc_html = text(item.get("desc", ""))
+        if not title_html and not desc_html:
+            continue
+        if desc_html:
+            step_items.append(f'<li><strong>{title_html}：</strong>{desc_html}</li>')
+        else:
+            step_items.append(f'<li><strong>{title_html}</strong></li>')
+    process_html = ""
+    if step_items:
+        process_html = (
+            f'<h2 class="contact-process-title">{text(contact.get("processTitle", ""))}</h2>'
+            f'<ol class="contact-process">{"".join(step_items)}</ol>'
+        )
+
+    map_image = str(contact.get("mapImage") or "").strip()
+    map_lat = str(contact.get("mapLat") or "").strip()
+    map_lng = str(contact.get("mapLng") or "").strip()
+    map_zoom = str(contact.get("mapZoom") or "16").strip()
+    map_url = str(contact.get("mapUrl") or "").strip()
+    map_baidu_url = str(contact.get("mapBaiduUrl") or "").strip()
+    leaflet_script = ""
+    if map_image:
+        map_html = (
+            '<div class="contact-map">'
+            f'<img src="{esc_attr(map_image)}" alt="{esc_attr(contact.get("mapAlt") or contact.get("mapTitle") or "位置示意图")}" loading="lazy" decoding="async">'
+            '</div>'
+        )
+    elif map_lat and map_lng:
+        map_html = (
+            '<div class="contact-map contact-map--embed">'
+            f'<div id="contact-map" class="contact-map__canvas" data-lat="{esc_attr(map_lat)}" data-lng="{esc_attr(map_lng)}" '
+            f'data-zoom="{esc_attr(map_zoom)}" data-title="{esc_attr(contact.get("mapTitle") or "位置")}"></div>'
+            '</div>'
+        )
+        leaflet_script = '\n<script src="assets/vendor/leaflet/leaflet.js"></script>'
+    else:
+        media_html = (
+            '<div class="contact-map__placeholder">'
+            '<span class="contact-map__pin" aria-hidden="true">⌖</span>'
+            f'<strong>{text(contact.get("mapTitle", ""))}</strong>'
+            f'<small>{text(contact.get("mapSub", ""))}</small>'
+            '</div>'
+        )
+        if map_url:
+            map_html = (
+                f'<a class="contact-map contact-map--link" href="{esc_attr(map_url)}" target="_blank" rel="noopener">'
+                f'{media_html}'
+                '<span class="contact-map__hint">点击打开地图定位 ↗</span>'
+                '</a>'
+            )
+        else:
+            map_html = f'<div class="contact-map">{media_html}</div>'
+
+    map_links = []
+    if map_url:
+        map_links.append(f'<a href="{esc_attr(map_url)}" target="_blank" rel="noopener">高德地图打开 ↗</a>')
+    if map_baidu_url:
+        map_links.append(f'<a href="{esc_attr(map_baidu_url)}" target="_blank" rel="noopener">百度地图打开 ↗</a>')
+    if map_links:
+        map_html += f'<p class="contact-map-links">{"".join(map_links)}</p>'
+
     return f"""
-<h1 class="page-title">联系我</h1>
-<p class="lead">{text(contact.get('lead',''))}</p>
-<div class="contact-grid">
-  <div class="contact-panel">
-    <h3>联系方式</h3>
-    <dl class="contact-list">
-      <div class="contact-row"><dt>邮箱</dt><dd><a class="text-link" href="mailto:{email}">{email}</a></dd></div>
-      {rows}
-    </dl>
-    <div class="email-box" style="margin-top:18px;">
-      <span class="label">快速复制邮箱</span>
-      <div class="email-row">
-        <a href="mailto:{email}">{email}</a>
-        <button class="copy-btn" type="button" data-copy="{email}" aria-label="复制邮箱地址"><span>复制邮箱</span></button>
-      </div>
-    </div>
-  </div>
-  <div class="map-placeholder" aria-label="材料楼 A 座位置示意">
-    <div>
-      <div class="pin" aria-hidden="true"><span>⌖</span></div>
-      <strong>{text(contact.get('mapTitle',''))}</strong>
-      <small>{text(contact.get('mapSub',''))}</small>
-    </div>
-  </div>
+<h1 class="page-title">{page_title}</h1>
+<p class="contact-intro">{text(contact.get('intro', ''))}</p>
+<div class="contact-info">
+  <p><strong>联系人：</strong>{text(contact.get('person', ''))}</p>
+  <p><strong>E-mail：</strong><a href="mailto:{email}">{email}</a></p>
+  <p><strong>地址：</strong>{text(contact.get('address', ''))}</p>
+  <p><strong>邮编：</strong>{text(contact.get('postcode', ''))}</p>
 </div>
-<h2 class="section-heading">{text(contact.get('profileTitle',''))}</h2>
-<div class="links-list">{links}</div>
-<h2 class="section-heading">{text(contact.get('admissionTitle',''))}</h2>
-<div class="prose">
-  <p>{text(contact.get('admissionParagraph1',''))}</p>
-  <p>{text(contact.get('admissionParagraph2',''))}</p>
-</div>
+{process_html}
+{map_html}{leaflet_script}
 """
 
 
@@ -696,7 +775,8 @@ BUILDERS = {
     "home": page_home,
     "research": page_research,
     "publications": page_publications,
-    "admissions": page_admissions,
+    "gallery": page_gallery,
+    "news": page_news,
     "contact": page_contact,
 }
 
@@ -704,7 +784,8 @@ FILES = {
     "home": "index.html",
     "research": "research.html",
     "publications": "publications.html",
-    "admissions": "admissions.html",
+    "gallery": "gallery.html",
+    "news": "news.html",
     "contact": "contact.html",
 }
 

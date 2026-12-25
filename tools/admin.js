@@ -47,62 +47,42 @@
       id: "home",
       label: "首页",
       title: "首页",
-      desc: "首页 Banner、个人简介和招生提示。研究方向卡片会自动取自“研究方向”。",
+      desc: "首页 Banner、个人简介和招生信息。研究方向卡片会自动取自“研究方向”。",
       items: [
         {
           type: "note",
-          html: "首页的研究方向卡片取自“研究方向”的前四项；无需重复填写。"
+          html: "首页的研究方向卡片自动取自“研究方向”，有几项显示几项，无需重复填写。"
         },
         { type: "field", path: "home.bannerKicker", label: "Banner 小字", input: "text" },
         { type: "field", path: "home.bannerTitle", label: "Banner 主标题", input: "textarea", rows: 3, hint: "可使用换行，页面会分成两行显示" },
         { type: "field", path: "home.bannerLead", label: "Banner 说明", input: "textarea", rows: 3 },
-        { type: "field", path: "home.bio", label: "首页个人简介", input: "textarea", rows: 5 },
-        { type: "field", path: "home.admissionsText", label: "首页招生提示", input: "textarea", rows: 3 }
+        { type: "field", path: "home.bio", label: "首页个人简介", input: "textarea", rows: 6 },
+        { type: "field", path: "admissions.bannerText", label: "招生横幅说明", input: "textarea", rows: 2 },
+        { type: "field", path: "admissions.lead", label: "招生说明", input: "textarea", rows: 3 }
       ]
     },
     {
       id: "research",
       label: "研究方向",
       title: "研究方向",
-      desc: "四个研究方向、研究路径、研究平台和页尾提示。",
+      desc: "研究方向列表，条目数量不限；每项可选配图。",
       items: [
         { type: "field", path: "research.lead", label: "页面导语", input: "textarea", rows: 3 },
         {
           type: "list",
           list: "research.directions",
           label: "研究方向",
-          desc: "首页显示每项的前两句 short，研究方向页显示 long。",
+          desc: "首页显示每项的前两句 short，研究方向页显示 long 和配图。条目可自由增删。",
           itemLabel: "方向",
           itemFields: [
             { key: "title", label: "标题", input: "text" },
             { key: "short", label: "首页简介", input: "textarea", rows: 2 },
             { key: "long", label: "研究方向页正文", input: "textarea", rows: 4 },
-            { key: "tags", label: "关键词", input: "text", hint: "用逗号分隔" }
+            { key: "tags", label: "关键词", input: "text", hint: "用逗号分隔" },
+            { key: "image", label: "配图路径", input: "text", hint: "如 assets/figures/direction-polyolefin.svg；留空则不显示图" },
+            { key: "imageAlt", label: "配图说明", input: "text" }
           ]
-        },
-        {
-          type: "list",
-          list: "research.flow",
-          label: "研究路径",
-          desc: "从结构设计、样品制备到结构表征与性能验证的步骤。",
-          itemLabel: "步骤",
-          itemFields: [
-            { key: "title", label: "标题", input: "text" },
-            { key: "desc", label: "说明", input: "text" }
-          ]
-        },
-        {
-          type: "list",
-          list: "research.platforms",
-          label: "研究平台",
-          desc: "个人的实验与结构表征平台。",
-          itemLabel: "平台",
-          itemFields: [
-            { key: "title", label: "名称", input: "text" },
-            { key: "desc", label: "说明", input: "textarea", rows: 2 }
-          ]
-        },
-        { type: "field", path: "research.notice", label: "页尾提示", input: "textarea", rows: 2, hint: "可用 {{publicationsLink}}、{{admissionsLink}}" }
+        }
       ]
     },
     {
@@ -130,8 +110,7 @@
             { key: "source", label: "来源", input: "text", hint: "如 国家自然科学基金委员会" },
             { key: "number", label: "项目编号", input: "text" },
             { key: "role", label: "角色", input: "text", hint: "如 主持 / 参与" },
-            { key: "period", label: "起止时间", input: "text", hint: "如 2025–2028" },
-            { key: "amount", label: "经费", input: "text", hint: "可留空" }
+            { key: "period", label: "起止时间", input: "text", hint: "如 2025–2028" }
           ]
         },
         {
@@ -144,8 +123,7 @@
             { key: "source", label: "来源", input: "text" },
             { key: "number", label: "编号", input: "text" },
             { key: "role", label: "角色", input: "text" },
-            { key: "period", label: "起止时间", input: "text" },
-            { key: "amount", label: "经费", input: "text", hint: "可留空" }
+            { key: "period", label: "起止时间", input: "text" }
           ]
         },
         {
@@ -189,59 +167,44 @@
       ]
     },
     {
-      id: "admissions",
-      label: "招生信息",
-      title: "招生信息",
-      desc: "招生名额、申请步骤、导师看重的能力与常见问题。",
+      id: "gallery",
+      label: "科研数据及成果展示",
+      title: "科研数据及成果展示",
+      desc: "按小标题分组展示实验图片，每组图片数量不限。",
       items: [
-        { type: "field", path: "admissions.bannerText", label: "招生横幅说明", input: "textarea", rows: 2 },
-        { type: "field", path: "admissions.lead", label: "页面导语", input: "textarea", rows: 3 },
+        { type: "field", path: "gallery.title", label: "页面标题", input: "text" },
+        { type: "field", path: "gallery.lead", label: "页面导语", input: "textarea", rows: 3 },
         {
           type: "list",
-          list: "admissions.positions",
-          label: "招生名额",
-          desc: "博士、硕士、本科科研训练三类入口。",
-          itemLabel: "招生类型",
+          list: "gallery.groups",
+          label: "图片分类",
+          desc: "每个分类会显示成一个小标题 + 下方图片网格；分类可自由增删、调序。",
+          itemLabel: "分类",
           itemFields: [
-            { key: "title", label: "类型", input: "text" },
-            { key: "count", label: "名额", input: "text", hint: "例如 1–2 名" },
-            { key: "desc", label: "说明", input: "textarea", rows: 2 }
+            { key: "title", label: "分类标题", input: "text" },
+            { key: "desc", label: "分类说明", input: "textarea", rows: 2 },
+            { key: "images", label: "图片列表", input: "textarea", rows: 6, hint: "每行一张：图片路径 | 图片说明（说明可省略）。图片放到 assets/gallery/ 下，例如 assets/gallery/xxx.jpg" }
           ]
-        },
+        }
+      ]
+    },
+    {
+      id: "news",
+      label: "新闻动态",
+      title: "新闻动态",
+      desc: "新闻列表的标题、日期与可选链接。按日期倒序显示。",
+      items: [
+        { type: "field", path: "news.title", label: "页面标题", input: "text" },
         {
           type: "list",
-          list: "admissions.steps",
-          label: "申请步骤",
-          desc: "申请卡片左侧的步骤。",
-          itemLabel: "步骤",
+          list: "news.items",
+          label: "新闻条目",
+          desc: "每条包含日期、标题与可选链接；链接可填站内页面（如 publications.html）或外部网址。",
+          itemLabel: "新闻",
           itemFields: [
+            { key: "date", label: "日期", input: "text", hint: "例如 2026-12-25" },
             { key: "title", label: "标题", input: "text" },
-            { key: "desc", label: "说明", input: "textarea", rows: 2 }
-          ]
-        },
-        { type: "field", path: "admissions.applyIntro", label: "申请卡片导语", input: "textarea", rows: 2 },
-        { type: "field", path: "admissions.emailSubject", label: "邮件标题建议", input: "text", hint: "可用 {{year}}" },
-        { type: "field", path: "admissions.replyNote", label: "回复说明", input: "text" },
-        {
-          type: "list",
-          list: "admissions.qualities",
-          label: "我们看重什么",
-          desc: "招生页的四项特质。",
-          itemLabel: "特质",
-          itemFields: [
-            { key: "title", label: "标题", input: "text" },
-            { key: "desc", label: "说明", input: "textarea", rows: 2 }
-          ]
-        },
-        {
-          type: "list",
-          list: "admissions.faq",
-          label: "常见问题",
-          desc: "折叠问答。",
-          itemLabel: "问答",
-          itemFields: [
-            { key: "question", label: "问题", input: "text" },
-            { key: "answer", label: "回答", input: "textarea", rows: 3 }
+            { key: "url", label: "链接", input: "text", hint: "可留空；填写后标题可点击" }
           ]
         }
       ]
@@ -250,26 +213,34 @@
       id: "contact",
       label: "联系我们",
       title: "联系我们",
-      desc: "联系方式、地图占位、学术档案与招生咨询说明。",
+      desc: "联系我们页面：开头说明、联系人、地址邮编、培养计划流程与地图。",
       items: [
-        { type: "field", path: "contact.lead", label: "页面导语", input: "textarea", rows: 2 },
+        { type: "field", path: "contact.title", label: "页面标题", input: "text" },
+        { type: "field", path: "contact.intro", label: "开头说明", input: "textarea", rows: 4, hint: "页面上会加粗显示" },
+        { type: "field", path: "contact.person", label: "联系人", input: "text", hint: "例如 李云鹏 副教授" },
+        { type: "field", path: "contact.address", label: "地址", input: "text" },
+        { type: "field", path: "contact.postcode", label: "邮编", input: "text" },
+        { type: "field", path: "contact.processTitle", label: "流程标题", input: "text" },
         {
           type: "list",
-          list: "contact.rows",
-          label: "联系信息",
-          desc: "邮箱由“站点设置”自动生成，这里填写其他信息。",
-          itemLabel: "信息行",
+          list: "contact.steps",
+          label: "申请流程",
+          desc: "按顺序编号显示；说明可留空。",
+          itemLabel: "步骤",
           itemFields: [
-            { key: "label", label: "标签", input: "text" },
-            { key: "value", label: "内容", input: "text" }
+            { key: "title", label: "小标题", input: "text" },
+            { key: "desc", label: "说明", input: "textarea", rows: 2 }
           ]
         },
-        { type: "field", path: "contact.mapTitle", label: "地图卡片标题", input: "text" },
-        { type: "field", path: "contact.mapSub", label: "地图卡片副标题", input: "text" },
-        { type: "field", path: "contact.profileTitle", label: "学术档案标题", input: "text" },
-        { type: "field", path: "contact.admissionTitle", label: "招生咨询标题", input: "text" },
-        { type: "field", path: "contact.admissionParagraph1", label: "招生咨询 第一段", input: "textarea", rows: 3, hint: "可用 {{year}}、{{admissionsLink}}" },
-        { type: "field", path: "contact.admissionParagraph2", label: "招生咨询 第二段", input: "textarea", rows: 3 }
+        { type: "field", path: "contact.mapLat", label: "地图纬度", input: "text", hint: "高德坐标系（GCJ-02）；留空则不显示交互地图" },
+        { type: "field", path: "contact.mapLng", label: "地图经度", input: "text" },
+        { type: "field", path: "contact.mapZoom", label: "地图缩放级别", input: "text", hint: "15–18 较合适，例如 16" },
+        { type: "field", path: "contact.mapImage", label: "地图图片路径", input: "text", hint: "可选；填了静态图片会替换交互地图" },
+        { type: "field", path: "contact.mapAlt", label: "地图图片说明", input: "text" },
+        { type: "field", path: "contact.mapTitle", label: "定位卡片标题", input: "text" },
+        { type: "field", path: "contact.mapSub", label: "定位卡片副标题", input: "text" },
+        { type: "field", path: "contact.mapUrl", label: "高德地图链接", input: "text", hint: "例如 https://uri.amap.com/marker?position=经度,纬度&name=名称" },
+        { type: "field", path: "contact.mapBaiduUrl", label: "百度地图链接", input: "text", hint: "可留空" }
       ]
     }
   ];

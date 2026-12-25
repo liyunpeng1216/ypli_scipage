@@ -142,7 +142,7 @@ def header(active):
 <header class="site-header">
   <div class="container header-top">
     <a class="brand" href="index.html" aria-label="{name} · 返回首页">
-      <img class="brand-seal" src="assets/seal.svg" alt="{seal_alt}">
+      <img class="brand-seal" src="assets/seal.jpg" alt="{seal_alt}">
       <span class="brand-copy">
         <span class="brand-title">{name}</span>
         <span class="brand-sub">{tagline}</span>
@@ -333,7 +333,7 @@ def page_home():
     <h2 class="section-heading" id="intro-title">个人简介</h2>
     <div class="intro-grid">
       <div class="pi-card">
-        <div class="pi-avatar" aria-hidden="true"><span>{esc(SITE.get('piName', '')[0:1] or '李')}</span></div>
+        <div class="pi-avatar"><img src="assets/figures/avatar.jpg" alt="{esc(SITE.get('piName', '') or '头像')}"></div>
         <div class="pi-name">{esc(SITE.get('piName', ''))}</div>
         <div class="pi-role">{text(SITE.get('piRole', ''))}</div>
       </div>

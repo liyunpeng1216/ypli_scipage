@@ -74,9 +74,11 @@ def submit_indexnow(urls):
 
 
 def submit_baidu(urls, token):
-    query = urllib.parse.urlencode({"site": SITE, "token": token})
+    # 百度这个接口要求 site 原样传 https://...，不能做 URL 编码，
+    # 否则会返回 400 {"error":400,"message":"site init fail"}。
+    endpoint = f"{BAIDU_ENDPOINT}?site={SITE}&token={urllib.parse.quote(token, safe='')}"
     status, text = post(
-        f"{BAIDU_ENDPOINT}?{query}",
+        endpoint,
         "\n".join(urls).encode("utf-8"),
         "text/plain",
     )

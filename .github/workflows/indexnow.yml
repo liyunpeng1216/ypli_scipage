@@ -1,0 +1,25 @@
+name: Submit URLs to search engines
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 每周一 02:17 UTC（北京时间 10:17）自动再提交一次
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Submit sitemap URLs
+        env:
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+          BAIDU_TOKEN: ${{ secrets.BAIDU_TOKEN }}
+        run: python tools/submit_search_engines.py

@@ -6,10 +6,14 @@
     "piRole": "副教授 · 硕士生导师",
     "email": "ypli@qust.edu.cn",
     "admissionYear": "2027",
-    "admissionLabel": "硕士 / 博士招生中",
+    "admissionLabel": "硕士招生中",
+    "admissionHeadline": "2027 级硕士招生中",
     "admissionBadge": "全年接受咨询",
     "sealAlt": "",
-    "domain": "https://www.macromolecules.net.cn"
+    "domain": "https://www.macromolecules.net.cn",
+    "bingVerification": "",
+    "googleVerification": "",
+    "baiduVerification": ""
   },
   "profileLinks": {
     "googleScholar": "https://scholar.google.com/",
@@ -128,14 +132,10 @@
     "items": []
   },
   "admissions": {
+    "title": "招生信息",
     "bannerText": "欢迎具有高分子物理、材料加工、化学和计算机等背景的同学咨询报考。",
     "lead": "目前有硕士与本科科研训练两类入口。招生名额以当年学院正式招生计划为准。",
     "positions": [
-      {
-        "title": "博士研究生",
-        "count": "1–2 名",
-        "desc": "高分子、材料、化学、物理等相关背景；有薄膜制备、结构表征或计算模拟经验者加分。"
-      },
       {
         "title": "硕士研究生",
         "count": "2–3 名",
@@ -193,7 +193,7 @@
       },
       {
         "question": "什么时候联系比较合适？",
-        "answer": "推免生在夏令营或预推免前，申请考核制博士在招生简章发布后尽早联系；也欢迎提前半年以上来信交流。"
+        "answer": "推免生在夏令营或预推免前，统考硕士在招生简章发布后尽早联系；也欢迎提前半年以上来信交流。"
       },
       {
         "question": "可以先去实验室看看吗？",

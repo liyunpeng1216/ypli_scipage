@@ -51,7 +51,7 @@ NAV = [
 PAGE_LABELS = {key: label for _, label, key in NAV}
 
 DESCRIPTIONS = {
-    "home": "{site}，青岛科技大学高分子科学与工程学院副教授、硕士生导师。研究方向包括高分子结晶、外延生长、多晶型转变与取向薄膜。{year} 级硕士、博士招生中。",
+    "home": "{site}，青岛科技大学高分子科学与工程学院副教授、硕士生导师。研究方向包括高分子结晶、外延生长、多晶型转变与取向薄膜。{headline}。",
     "research": "{site}的研究方向：聚烯烃多尺度结构调控、生物基压电聚合物的凝聚态结构调控、取向超薄膜制备与性能、人工智能辅助的高分子结晶分析与表征技术。",
     "publications": "{site}的科研项目、科研基金、专利、获奖与论文清单；论文按年份分组，支持从 ORCID / Web of Science 自动同步。",
     "gallery": "{site}的科研数据及成果展示：实验过程中的显微形貌、结构表征与性能数据图片。",
@@ -154,8 +154,6 @@ def header(active):
     for href, label, key in NAV:
         current = ' class="active" aria-current="page"' if key == active else ""
         links.append(f'<a href="{href}"{current}>{label}</a>')
-    year = esc(SITE.get("admissionYear", ""))
-    label = esc(SITE.get("admissionLabel", ""))
     name = esc(SITE.get("name", ""))
     tagline = esc(SITE.get("tagline", ""))
     seal_alt = esc(SITE.get("sealAlt", "院徽"))
@@ -170,7 +168,7 @@ def header(active):
       </span>
     </a>
     <div class="header-utility">
-      <span class="utility-note">{year} 级{label}</span>
+      <span class="utility-note">{esc(admission_headline())}</span>
     </div>
   </div>
 </header>
@@ -218,10 +216,20 @@ def breadcrumb(label):
   </div>"""
 
 
+def admission_headline():
+    headline = str(SITE.get("admissionHeadline") or "").strip()
+    if headline:
+        return headline
+    year = str(SITE.get("admissionYear") or "").strip()
+    label = str(SITE.get("admissionLabel") or "").strip()
+    return (f"{year} 级{label}" if year else label).strip()
+
+
 def layout(key, title, content, home=False):
     description = DESCRIPTIONS.get(key, "").format(
         year=SITE.get("admissionYear", ""),
         site=SITE.get("name", ""),
+        headline=admission_headline(),
     )
     main = content if home else (
         breadcrumb(PAGE_LABELS.get(key, "")) +
@@ -238,6 +246,16 @@ def layout(key, title, content, home=False):
         f'\n  <link rel="stylesheet" href="{versioned("assets/vendor/leaflet/leaflet.css")}">'
         if key == "contact" else ""
     )
+    verify_meta = ""
+    if key == "home":
+        for site_key, meta_name in (
+            ("bingVerification", "msvalidate.01"),
+            ("googleVerification", "google-site-verification"),
+            ("baiduVerification", "baidu-site-verification"),
+        ):
+            code = str(SITE.get(site_key) or "").strip()
+            if code:
+                verify_meta += f'\n  <meta name="{meta_name}" content="{esc(code)}">'
 
     origin = site_origin()
     if origin:
@@ -264,7 +282,7 @@ def layout(key, title, content, home=False):
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:image" content="{esc(og_image)}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{styles_href}">{extra_head}
+  <link rel="stylesheet" href="{styles_href}">{extra_head}{verify_meta}
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -346,7 +364,8 @@ def page_home():
 
     admissions = CONTENT.get("admissions") or {}
     year = esc(SITE.get("admissionYear", ""))
-    admission_label = text(SITE.get("admissionLabel", ""))
+    admission_headline_html = text(admission_headline())
+    admission_title = text(admissions.get("title") or "招生信息")
     admission_badge = text(SITE.get("admissionBadge", ""))
     admission_banner_text = text(admissions.get("bannerText", ""))
     admission_lead = text(admissions.get("lead", ""))
@@ -384,10 +403,10 @@ def page_home():
 
 <section class="home-section" id="admissions" aria-labelledby="admissions-home-title">
   <div class="container">
-    <h2 class="section-heading" id="admissions-home-title">招生信息</h2>
+    <h2 class="section-heading" id="admissions-home-title">{admission_title}</h2>
     <div class="admission-banner">
       <div>
-        <h2>{year} 级{admission_label}</h2>
+        <h2>{admission_headline_html}</h2>
         <p>{admission_banner_text}</p>
       </div>
       {admission_badge_html}
